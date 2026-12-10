@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סטופינג - מאגר קווי ספאם להורדה ודחייה</title>
+    <style>
+        :root {
+            --bg-main: #18181b;      /* אפור עמוק */
+            --bg-card: #222226;      /* אפור פחם לכרטיסיות */
+            --bg-input: #141417;     /* אפור כהה לשדות קלט */
+            --bg-hover: #2c2c31;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --border: #323238;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 16px 48px 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 28px 12px 24px 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        header h1 span {
+            color: #60a5fa;
+        }
+
+        header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        /* שורת כותרת טבלה + כפתור דיווח בצד שמאל */
+        .table-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .table-top-bar h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .count-pill {
+            background-color: #2e2e34;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 2px 10px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+        }
+
+        input, textarea {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px 16px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        textarea {
+            border-radius: 16px;
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            padding: 11px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-add-spam {
+            background-color: #2b2b31;
+            color: #93c5fd;
+            border: 1px solid #3f3f46;
+            padding: 9px 18px;
+            font-size: 0.9rem;
+        }
+
+        .btn-add-spam:hover {
+            background-color: #35353c;
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        /* כפתור הורדה רחב מתחת לטבלה */
+        .btn-download-wide {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+            margin-bottom: 22px;
+        }
+
+        .btn-download-wide:hover {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-report {
+            background-color: rgba(245, 158, 11, 0.12);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 6px 14px;
+            font-size: 0.82rem;
+        }
+
+        .btn-report:hover {
+            background-color: rgba(245, 158, 11, 0.24);
+        }
+
+        .btn-report.reported {
+            background-color: rgba(16, 185, 129, 0.12);
+            color: #6ee7b7;
+            border-color: rgba(16, 185, 129, 0.3);
+            cursor: default;
+        }
+
+        .search-bar {
+            margin-bottom: 14px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            max-height: 430px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-input);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #1c1c20;
+            position: sticky;
+            top: 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            z-index: 2;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.025);
+        }
+
+        .phone-cell {
+            font-family: monospace;
+            font-size: 1.05rem;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .badge {
+            background-color: rgba(239, 68, 68, 0.14);
+            color: #fca5a5;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            display: inline-block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 16px;
+            color: var(--text-muted);
+        }
+
+        /* אקורדיון "איך להשתמש בקובץ" */
+        .accordion-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 18px 22px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: right;
+            transition: background-color 0.2s;
+        }
+
+        .accordion-header:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .accordion-arrow {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .accordion-card.open .accordion-arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, padding 0.35s ease;
+            padding: 0 22px;
+        }
+
+        .accordion-card.open .accordion-body {
+            max-height: 600px;
+            padding: 4px 22px 22px 22px;
+        }
+
+        .guide-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: #52525b;
+            color: var(--text-main);
+        }
+
+        .tab-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .guide-content {
+            background-color: var(--bg-input);
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        .guide-content ol {
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .guide-content li {
+            margin-bottom: 8px;
+        }
+
+        /* אזור משוב למנהל */
+        .feedback-section {
+            margin-top: 28px;
+        }
+
+        .feedback-intro {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .feedback-intro h2 {
+            margin: 0 0 4px 0;
+            font-size: 1.35rem;
+            color: var(--text-main);
+        }
+
+        .feedback-intro p {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .feedback-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feedback-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .feedback-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* חלוניות קופצות (Modals) */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 999;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+            animation: popIn 0.2s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .modal-close-x {
+            background: #2c2c32;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-x:hover {
+            color: #fff;
+            background: #3a3a42;
+        }
+
+        .modal-form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        .btn-cancel {
+            background-color: #323238;
+            color: var(--text-main);
+        }
+
+        .btn-cancel:hover {
+            background-color: #3f3f46;
+        }
+
+        /* כפתורי בחירת פלאפון בחלונית ההורדה */
+        .export-modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .btn-export {
+            background-color: #18181b;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 14px 18px;
+            border-radius: 16px;
+            text-align: right;
+            width: 100%;
+        }
+
+        .btn-export:hover {
+            background-color: #27272c;
+            border-color: var(--accent);
+        }
+
+        .btn-export span.title {
+            font-size: 1.02rem;
+            color: #93c5fd;
+        }
+
+        .btn-export span.sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>ברוכים הבאים ל<span>סטופינג</span></h1>
+        <p>רשימת אנשי קשר של קווי הספאם להורדה והכנסה לרשימת דחייה</p>
+    </header>
+
+    <!-- טבלת המספרים + כפתור דיווח מעליה בצד שמאל -->
+    <section class="card">
+        <div class="table-top-bar">
+            <h2>📋 מאגר המספרים <span class="count-pill"><span id="countBadge">0</span> מספרים</span></h2>
+            <button type="button" class="btn btn-add-spam" onclick="openAddSpamModal()">➕ דווח על קו ספאם</button>
+        </div>
+
+        <input type="text" id="searchInput" class="search-bar" placeholder="חיפוש לפי מספר טלפון או שם חברה..." onkeyup="renderTable()">
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>מספר טלפון</th>
+                        <th>שם המפרסם / חברה</th>
+                        <th>שם באיש קשר</th>
+                        <th>תאריך</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody id="spamTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- כפתור רחב להורדת הרשימה -->
+    <button type="button" class="btn btn-download-wide" onclick="openExportModal()">
+        📥 הורד רשימה לאנשי הקשר
+    </button>
+
+    <!-- אקורדיון: איך להשתמש בקובץ -->
+    <section class="card accordion-card" id="guideAccordion">
+        <button type="button" class="accordion-header" onclick="toggleGuideAccordion()">
+            <span>איך להשתמש בקובץ</span>
+            <span class="accordion-arrow">▼</span>
+        </button>
+        <div class="accordion-body">
+            <div class="guide-tabs">
+                <button type="button" class="tab-btn active" onclick="showGuide('nokia', this)">מכשירי נוקיה (215/225/235)</button>
+                <button type="button" class="tab-btn" onclick="showGuide('q5', this)">מכשירי Q5 / Q7 / 4x4</button>
+                <button type="button" class="tab-btn" onclick="showGuide('android', this)">סמארטפון / אנדרואיד</button>
+            </div>
+            <div id="guideBox" class="guide-content"></div>
+        </div>
+    </section>
+
+    <!-- משוב ופנייה למנהל -->
+    <section class="feedback-section">
+        <div class="feedback-intro">
+            <h2>נשמח לשמוע משוב</h2>
+            <p>לשליחת פנייה למנהל</p>
+        </div>
+        <div class="card">
+            <form id="feedbackForm" class="feedback-grid">
+                <div class="feedback-top">
+                    <input type="text" id="senderNameInput" placeholder="השם שלך (אופציונלי)">
+                    <input type="text" id="senderContactInput" placeholder="מייל או טלפון לחזרה (אופציונלי)">
+                </div>
+                <textarea id="feedbackMessageInput" placeholder="כתוב כאן את התגובה שלך למנהל..." required></textarea>
+                <div style="display: flex; justify-content: flex-end;">
+                    <button type="submit" id="feedbackSubmitBtn" class="btn btn-primary">שלח תגובה למנהל</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<!-- חלונית הוספת קו ספאם חדש -->
+<div id="addSpamModal" class="modal-overlay" onclick="handleOverlayClick(event, 'addSpamModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>➕ דיווח על קו ספאם</h3>
+            <button type="button" class="modal-close-x" onclick="closeAddSpamModal()">✕</button>
+        </div>
+        <form id="spamForm" class="modal-form-stack">
+            <input type="tel" id="phoneInput" placeholder="מספר טלפון (למשל: 0732000000)" required>
+            <input type="text" id="companyInput" placeholder="שם החברה / סוג הצינתוק" required>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-cancel" onclick="closeAddSpamModal()">ביטול</button>
+                <button type="submit" class="btn btn-primary">הוסף למאגר</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- חלונית בחירת סוג פלאפון להורדה -->
+<div id="exportModal" class="modal-overlay" onclick="handleOverlayClick(event, 'exportModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>📥 בחר את סוג הפלאפון להורדה</h3>
+            <button type="button" class="modal-close-x" onclick="closeExportModal()">✕</button>
+        </div>
+        <div class="export-modal-grid">
+            <button type="button" class="btn btn-export" onclick="exportNokia(); closeExportModal();">
+                <span class="title">📱 ייצא לנוקיה (Nokia)</span>
+                <span class="sub">קובץ VCF v2.1 תואם נוקיה 215/225/105/3310</span>
+            </button>
+
+            <button type="button" class="btn btn-export" onclick="exportQ5(); closeExportModal();">
+                <span class="title">📞 ייצא ל-Q5 / Q7 / Q8 / MTK</span>
+                <span class="sub">קובץ VCF מותאם למכשירי MTK</span>
+            </button>
+
+            <button type="button" class="btn btn-export" onclick="exportSmartphone(); closeExportModal();">
+                <span class="title">📲 ייצא לסמארטפון / אנדרואיד</span>
+                <span class="sub">קובץ vCard 3.0 סטנדרטי (UTF-8)</span>
+            </button>
+
+            <button type="button" class="btn btn-export" onclick="exportCSV(); closeExportModal();">
+                <span class="title">📊 ייצא קובץ CSV (אקסל)</span>
+                <span class="sub">מתאים לייבוא דרך המחשב / תוכנות סנכרון</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- חלונית דיווח שהמספר תקין -->
+<div id="reportModal" class="modal-overlay" onclick="handleOverlayClick(event, 'reportModal')">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 style="color: #fbbf24;">⚠️ דיווח שהמספר תקין</h3>
+            <button type="button" class="modal-close-x" onclick="closeReportModal()">✕</button>
+        </div>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px; margin-top: 0;">
+            המספר <strong id="reportPhoneDisplay" style="color: var(--text-main); direction: ltr; display: inline-block;"></strong>
+            (<span id="reportCompanyDisplay"></span>) יועבר לבדיקת מנהל האתר לצורך הסרה מהרשימה.
+        </p>
+        <textarea id="reportReasonInput" placeholder="הערה למנהל (למשל: זה מספר פרטי / קו של מוסד לימודים)..."></textarea>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-cancel" onclick="closeReportModal()">ביטול</button>
+            <button type="button" class="btn btn-primary" onclick="submitReport()">שלח בקשת הסרה למנהל</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast">הפעולה בוצעה בהצלחה!</div>
+
+<script>
+    // 1. כתובת Google Apps Script לסנכרון שיתופי ושליחת מיילים למנהל
+    const SHARED_API_URL = "https://script.google.com/macros/s/AKfycbwAdTanzZubHyasLrNb7FhqnT783AgmgUg3vulyJ97MQzLVLEMWJqMGFZerT1vu6MPi/exec"; 
+    // 2. אימייל מנהל לגיבוי (ישמש רק אם SHARED_API_URL ריק)
+    const ADMIN_EMAIL = ""; 
+
+    let spamList = JSON.parse(localStorage.getItem('spam_contacts_db')) || [];
+    let reportedPhones = JSON.parse(localStorage.getItem('reported_spam_phones')) || [];
+    let currentReportTarget = null;
+
+    const guides = {
+        nokia: `
+            <ol>
+                <li>לחץ על כפתור <strong>"ייצא לנוקיה"</strong> והעבר את הקובץ <code>spam_nokia.vcf</code> לכרטיס הזיכרון (MicroSD) של המכשיר (או שלח בבלוטות' ממחשב).</li>
+                <li>בנוקיה, היכנס ל<strong>אנשי קשר (Contacts)</strong> &larr; <strong>אפשרויות (Options)</strong> &larr; <strong>הגדרות (Settings)</strong>.</li>
+                <li>בחר ב<strong>ייבוא אנשי קשר (Import contacts)</strong> &larr; בחר מכרטיס הזיכרון ואשר. כל אנשי הקשר יופיעו תחת השם <code>ספאם-[שם]</code>.</li>
+                <li>לחסימה אוטומטית: היכנס ל<strong>הגדרות</strong> &larr; <strong>הגדרות שיחה (Call settings)</strong> &larr; <strong>רשימת דחייה / סינון שיחות (Call barring / Blacklist)</strong> &larr; הוסף מאנשי קשר, הקלד <code>ספאם-</code> וסמן את כולם.</li>
+            </ol>
+        `,
+        q5: `
+            <ol>
+                <li>הורד את הקובץ <code>spam_q5_mtk.vcf</code> והעתק אותו לתיקייה הראשית בכרטיס הזיכרון של המכשיר.</li>
+                <li>היכנס במכשיר ל<strong>מנהל הקבצים (File Manager)</strong>, אתר את הקובץ <code>spam_q5_mtk.vcf</code> ולחץ עליו (או אפשרויות &larr; ייבוא לאנשי קשר).</li>
+                <li>המכשיר יייבא את כל הרשומה בבת אחת לתוך ספר הטלפונים תחת הקידומת <code>ספאם-</code>.</li>
+                <li>לצורך חסימה: היכנס ל<strong>מרכז השיחות / הגדרות שיחה</strong> &larr; <strong>רשימה שחורה (Blacklist)</strong> &larr; הפעל מצב רשימה שחורה &larr; <strong>ייבא מאנשי קשר</strong>, חפש <code>ספאם-</code> וסמן את הרשימה.</li>
+            </ol>
+        `,
+        android: `
+            <ol>
+                <li>הורד את הקובץ <code>spam_smartphone.vcf</code> ישירות למכשיר.</li>
+                <li>פתח את הקובץ מתוך התראות ההורדה או דרך אפליקציית <strong>אנשי קשר (Contacts)</strong> &larr; הגדרות &larr; <strong>ייבוא (Import)</strong>.</li>
+                <li>לאחר הייבוא, כל המספרים יופיעו תחת <code>ספאם-[שם]</code>. פתח את אפליקציית <strong>הטלפון (חייגן)</strong> &larr; שלוש נקודות למעלה &larr; <strong>הגדרות</strong> &larr; <strong>מספרים חסומים</strong>, והוסף אותם.</li>
+            </ol>
+        `
+    };
+
+    /* ניהול חלוניות קופצות ואקורדיון */
+    function openAddSpamModal() {
+        document.getElementById('addSpamModal').classList.add('open');
+        setTimeout(() => document.getElementById('phoneInput').focus(), 50);
+    }
+
+    function closeAddSpamModal() {
+        document.getElementById('addSpamModal').classList.remove('open');
+    }
+
+    function openExportModal() {
+        document.getElementById('exportModal').classList.add('open');
+    }
+
+    function closeExportModal() {
+        document.getElementById('exportModal').classList.remove('open');
+    }
+
+    function handleOverlayClick(e, modalId) {
+        if (e.target.id === modalId) {
+            document.getElementById(modalId).classList.remove('open');
+            if (modalId === 'reportModal') currentReportTarget = null;
+        }
+    }
+
+    function toggleGuideAccordion() {
+        document.getElementById('guideAccordion').classList.toggle('open');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    function normalizePhone(raw) {
+        return raw.replace(/[\s\-\(\)]/g, '').trim();
+    }
+
+    function formatContactName(company) {
+        const cleanName = company.replace(/^ספאם\s*-\s*/i, '').trim();
+        return `ספאם-${cleanName}`;
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    function renderTable() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        const tbody = document.getElementById('spamTableBody');
+        tbody.innerHTML = '';
+
+        document.getElementById('countBadge').textContent = spamList.length;
+
+        if (spamList.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        המאגר ריק כרגע. לחץ על "דווח על קו ספאם" כדי להתחיל לבנות את הרשימה.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        const filtered = spamList.filter(item => 
+            item.phone.includes(query) || item.company.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-state">לא נמצאו תוצאות תואמות לחיפוש.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        filtered.forEach(item => {
+            const contactLabel = formatContactName(item.company);
+            const isReported = reportedPhones.includes(item.phone);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="phone-cell">${escapeHtml(item.phone)}</td>
+                <td>${escapeHtml(item.company)}</td>
+                <td><span class="badge">${escapeHtml(contactLabel)}</span></td>
+                <td style="color: var(--text-muted); font-size: 0.85rem;">${escapeHtml(item.date)}</td>
+                <td>
+                    <button 
+                        type="button" 
+                        class="btn btn-report ${isReported ? 'reported' : ''}" 
+                        ${isReported ? 'disabled' : `onclick="openReportModal('${escapeHtml(item.phone)}', '${escapeHtml(item.company).replace(/'/g, "\\'")}')"`}>
+                        ${isReported ? '✓ דווח למנהל' : 'דווח שתקין'}
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    document.getElementById('spamForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const phone = normalizePhone(document.getElementById('phoneInput').value);
+        const company = document.getElementById('companyInput').value.trim();
+
+        if (phone.length < 7) {
+            alert('נא להזין מספר טלפון תקין');
+            return;
+        }
+
+        if (spamList.some(item => item.phone === phone)) {
+            showToast('המספר כבר קיים במאגר!');
+            return;
+        }
+
+        const today = new Date().toLocaleDateString('he-IL');
+        const newEntry = { phone, company, date: today };
+        
+        spamList.unshift(newEntry);
+        localStorage.setItem('spam_contacts_db', JSON.stringify(spamList));
+
+        if (SHARED_API_URL) {
+            try {
+                await fetch(SHARED_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: 'add', ...newEntry })
+                });
+            } catch (err) {
+                console.error('שגיאת סנכרון:', err);
+            }
+        }
+
+        document.getElementById('phoneInput').value = '';
+        document.getElementById('companyInput').value = '';
+        closeAddSpamModal();
+        renderTable();
+        showToast('המספר נוסף בהצלחה למאגר!');
+    });
+
+    // שליחת תגובה חופשית למנהל
+    document.getElementById('feedbackForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('feedbackSubmitBtn');
+        const senderName = document.getElementById('senderNameInput').value.trim() || 'אנונימי';
+        const senderContact = document.getElementById('senderContactInput').value.trim() || 'לא צוין';
+        const message = document.getElementById('feedbackMessageInput').value.trim();
+        const date = new Date().toLocaleString('he-IL');
+
+        if (!message) return;
+
+        btn.disabled = true;
+        btn.textContent = 'שולח...';
+
+        if (SHARED_API_URL) {
+            try {
+                await fetch(SHARED_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'feedback',
+                        senderName,
+                        senderContact,
+                        message,
+                        date
+                    })
+                });
+            } catch (err) {
+                console.error('שגיאה בשליחת תגובה:', err);
+            }
+        } else if (ADMIN_EMAIL) {
+            const subject = encodeURIComponent(`תגובה חדשה מאתר מאגר הספאם מאת ${senderName}`);
+            const body = encodeURIComponent(`שולח: ${senderName}\nפרטי קשר: ${senderContact}\nתאריך: ${date}\n\nתוכן ההודעה:\n${message}`);
+            window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        document.getElementById('senderNameInput').value = '';
+        document.getElementById('senderContactInput').value = '';
+        document.getElementById('feedbackMessageInput').value = '';
+        btn.disabled = false;
+        btn.textContent = 'שלח תגובה למנהל';
+        showToast('התגובה נשלחה למנהל בהצלחה!');
+    });
+
+    // מנגנון דיווח שהמספר תקין למנהל
+    function openReportModal(phone, company) {
+        currentReportTarget = { phone, company };
+        document.getElementById('reportPhoneDisplay').textContent = phone;
+        document.getElementById('reportCompanyDisplay').textContent = company;
+        document.getElementById('reportReasonInput').value = '';
+        document.getElementById('reportModal').classList.add('open');
+    }
+
+    function closeReportModal() {
+        document.getElementById('reportModal').classList.remove('open');
+        currentReportTarget = null;
+    }
+
+    async function submitReport() {
+        if (!currentReportTarget) return;
+        const reason = document.getElementById('reportReasonInput').value.trim() || 'ללא הערה נוספת';
+        const { phone, company } = currentReportTarget;
+        const reportDate = new Date().toLocaleString('he-IL');
+
+        if (!reportedPhones.includes(phone)) {
+            reportedPhones.push(phone);
+            localStorage.setItem('reported_spam_phones', JSON.stringify(reportedPhones));
+        }
+
+        if (SHARED_API_URL) {
+            try {
+                await fetch(SHARED_API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: 'report',
+                        phone,
+                        company,
+                        reason,
+                        date: reportDate
+                    })
+                });
+            } catch (err) {
+                console.error('שגיאה בשליחת הדיווח לשרת:', err);
+            }
+        } else if (ADMIN_EMAIL) {
+            const subject = encodeURIComponent(`בקשה להסרת מספר תקין ממאגר הספאם: ${phone}`);
+            const body = encodeURIComponent(`שלום למנהל האתר,\n\nאבקש להסיר את המספר הבא מרשימת הספאם כיוון שמדובר במספר תקין:\nמספר: ${phone}\nשם רשום: ${company}\nסיבה: ${reason}\nתאריך דיווח: ${reportDate}`);
+            window.open(`mailto:${ADMIN_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+        }
+
+        closeReportModal();
+        renderTable();
+        showToast('הדיווח נשלח למנהל האתר לבדיקה והסרה!');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+        if (spamList.length === 0) {
+            showToast('המאגר ריק — הוסף מספרים לפני הייצוא');
+            return;
+        }
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`הקובץ ${filename} ירד למכשיר!`);
+    }
+
+    function exportNokia() {
+        let vcf = '';
+        spamList.forEach(item => {
+            const name = formatContactName(item.company).substring(0, 24);
+            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN:;${name};;;\r\nFN:${name}\r\nTEL;CELL:${item.phone}\r\nEND:VCARD\r\n`;
+        });
+        downloadFile(vcf, 'spam_nokia.vcf', 'text/x-vcard;charset=utf-8');
+    }
+
+    function exportQ5() {
+        let vcf = '';
+        spamList.forEach(item => {
+            const name = formatContactName(item.company).substring(0, 28);
+            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN;CHARSET=UTF-8:;${name};;;\r\nFN;CHARSET=UTF-8:${name}\r\nTEL;PREF;VOICE:${item.phone}\r\nEND:VCARD\r\n`;
+        });
+        downloadFile(vcf, 'spam_q5_mtk.vcf', 'text/x-vcard;charset=utf-8');
+    }
+
+    function exportSmartphone() {
+        let vcf = '';
+        spamList.forEach(item => {
+            const name = formatContactName(item.company);
+            vcf += `BEGIN:VCARD\r\nVERSION:3.0\r\nN:;${name};;;\r\nFN:${name}\r\nTEL;TYPE=CELL,VOICE:${item.phone}\r\nEND:VCARD\r\n`;
+        });
+        downloadFile(vcf, 'spam_smartphone.vcf', 'text/vcard;charset=utf-8');
+    }
+
+    function exportCSV() {
+        let csv = '\uFEFFName,Phone Number,Category\n';
+        spamList.forEach(item => {
+            const name = formatContactName(item.company).replace(/"/g, '""');
+            csv += `"${name}","${item.phone}","Spam"\n`;
+        });
+        downloadFile(csv, 'spam_list.csv', 'text/csv;charset=utf-8;');
+    }
+
+    function showGuide(type, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        document.getElementById('guideBox').innerHTML = guides[type];
+    }
+
+    async function loadSharedData() {
+        if (!SHARED_API_URL) return;
+        try {
+            const res = await fetch(SHARED_API_URL);
+            const data = await res.json();
+            if (Array.isArray(data)) {
+                spamList = data;
+                localStorage.setItem('spam_contacts_db', JSON.stringify(spamList));
+                renderTable();
+            }
+        } catch (err) {
+            console.error('שגיאה בטעינת מאגר שיתופי:', err);
+        }
+    }
+
+    renderTable();
+    showGuide('nokia', document.querySelector('.tab-btn'));
+    loadSharedData();
+</script>
+
+</body>
+</html>
