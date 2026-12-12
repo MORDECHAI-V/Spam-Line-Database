@@ -7,7 +7,7 @@
     <meta name="description" content="רשימה מתעדכנת של מספרי ספאם, טלמרקטינג וצנתוקים להורדה מהירה והכנסה לרשימת דחייה בנוקיה, Q5, Q7 וסמארטפונים.">
     <link rel="canonical" href="https://spam-line.vercel.app/">
 
-    <!-- אייקון האתר (מתוך אותו מאגר) -->
+    <!-- אייקון האתר -->
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon.png">
 
@@ -525,6 +525,113 @@
             background-color: #3f3f46;
         }
 
+        /* לשוניות בחלונית הדיווח (בודד / קובץ אנשי קשר) */
+        .modal-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background-color: var(--bg-input);
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .mode-tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-tab-btn.active {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .file-drop-zone {
+            border: 2px dashed #3f3f46;
+            background-color: var(--bg-input);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+            display: block;
+        }
+
+        .file-drop-zone:hover {
+            border-color: var(--accent);
+            background-color: #1c1c21;
+        }
+
+        .file-drop-zone .icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .file-drop-zone .main-text {
+            font-weight: 600;
+            color: #93c5fd;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .file-drop-zone .sub-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .bulk-preview-box {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .bulk-summary {
+            font-size: 0.88rem;
+            color: #d4d4d8;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .bulk-preview-list {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding-left: 4px;
+        }
+
+        .bulk-preview-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e1e24;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .bulk-preview-item .num {
+            font-family: monospace;
+            direction: ltr;
+            color: #93c5fd;
+        }
+
         /* כפתורי בחירת פלאפון בחלונית ההורדה */
         .export-modal-grid {
             display: grid;
@@ -659,13 +766,20 @@
     </section>
 </div>
 
-<!-- חלונית הוספת קו ספאם חדש -->
+<!-- חלונית הוספת קו ספאם חדש (בודד או קובץ אנשי קשר) -->
 <div id="addSpamModal" class="modal-overlay" onclick="handleOverlayClick(event, 'addSpamModal')">
     <div class="modal-box">
         <div class="modal-header">
             <h3>➕ דיווח על קו ספאם</h3>
             <button type="button" class="modal-close-x" onclick="closeAddSpamModal()">✕</button>
         </div>
+
+        <div class="modal-mode-tabs">
+            <button type="button" id="tabSingleMode" class="mode-tab-btn active" onclick="switchAddMode('single')">מספר בודד</button>
+            <button type="button" id="tabBulkMode" class="mode-tab-btn" onclick="switchAddMode('bulk')">📂 העלאת קובץ אנשי קשר</button>
+        </div>
+
+        <!-- מצב 1: דיווח בודד -->
         <form id="spamForm" class="modal-form-stack">
             <input type="tel" id="phoneInput" placeholder="מספר טלפון (למשל: 0732000000)" required>
             <input type="text" id="companyInput" placeholder="שם החברה / סוג הצינתוק" required>
@@ -674,6 +788,33 @@
                 <button type="submit" class="btn btn-primary">הוסף למאגר</button>
             </div>
         </form>
+
+        <!-- מצב 2: העלאת קובץ אנשי קשר מרוכז -->
+        <div id="bulkUploadSection" style="display: none;">
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0; margin-bottom: 12px;">
+                ייצא מהפלאפון שלך את אנשי הקשר שהגדרת כספאם לקובץ <code>.vcf</code> (או <code>.csv</code>) והעלה אותו לכאן כדי להוסיף את כולם בבת אחת:
+            </p>
+
+            <label class="file-drop-zone" for="contactsFileInput">
+                <span class="icon">📁</span>
+                <span class="main-text" id="fileLabelText">לחץ לבחירת קובץ אנשי קשר (.vcf / .csv)</span>
+                <span class="sub-text">תומך בייצוא מנוקיה, Q5/Q7 ואנדרואיד</span>
+            </label>
+            <input type="file" id="contactsFileInput" accept=".vcf,.vcard,.csv,text/vcard,text/x-vcard,text/csv" style="display: none;" onchange="handleContactsFileSelect(event)">
+
+            <div id="bulkPreviewBox" class="bulk-preview-box" style="display: none;">
+                <div class="bulk-summary">
+                    <span id="bulkNewCountText" style="color: #6ee7b7; font-weight: 600;"></span>
+                    <span id="bulkDupCountText" style="color: var(--text-muted);"></span>
+                </div>
+                <div id="bulkPreviewList" class="bulk-preview-list"></div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-cancel" onclick="closeAddSpamModal()">ביטול</button>
+                <button type="button" id="bulkSubmitBtn" class="btn btn-primary" disabled onclick="submitBulkContacts()">ייבא את כל המספרים למאגר</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -738,6 +879,7 @@
     let spamList = JSON.parse(localStorage.getItem('spam_contacts_db')) || [];
     let reportedPhones = JSON.parse(localStorage.getItem('reported_spam_phones')) || [];
     let currentReportTarget = null;
+    let parsedBulkContacts = [];
 
     const guides = {
         nokia: `
@@ -767,12 +909,33 @@
 
     /* ניהול חלוניות קופצות ואקורדיון */
     function openAddSpamModal() {
+        switchAddMode('single');
+        resetBulkUploadUI();
         document.getElementById('addSpamModal').classList.add('open');
         setTimeout(() => document.getElementById('phoneInput').focus(), 50);
     }
 
     function closeAddSpamModal() {
         document.getElementById('addSpamModal').classList.remove('open');
+    }
+
+    function switchAddMode(mode) {
+        const isSingle = mode === 'single';
+        document.getElementById('tabSingleMode').classList.toggle('active', isSingle);
+        document.getElementById('tabBulkMode').classList.toggle('active', !isSingle);
+        document.getElementById('spamForm').style.display = isSingle ? 'flex' : 'none';
+        document.getElementById('bulkUploadSection').style.display = isSingle ? 'none' : 'block';
+    }
+
+    function resetBulkUploadUI() {
+        parsedBulkContacts = [];
+        document.getElementById('contactsFileInput').value = '';
+        document.getElementById('fileLabelText').textContent = 'לחץ לבחירת קובץ אנשי קשר (.vcf / .csv)';
+        document.getElementById('bulkPreviewBox').style.display = 'none';
+        document.getElementById('bulkPreviewList').innerHTML = '';
+        const btn = document.getElementById('bulkSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'ייבא את כל המספרים למאגר';
     }
 
     function openExportModal() {
@@ -802,11 +965,23 @@
     }
 
     function normalizePhone(raw) {
-        return raw.replace(/[\s\-\(\)]/g, '').trim();
+        let cleaned = raw.replace(/[\s\-\(\)\.]/g, '').trim();
+        if (cleaned.startsWith('+972')) {
+            cleaned = '0' + cleaned.slice(4);
+        } else if (cleaned.startsWith('972') && cleaned.length >= 11) {
+            cleaned = '0' + cleaned.slice(3);
+        }
+        return cleaned;
+    }
+
+    function cleanCompanyName(rawName) {
+        if (!rawName) return 'קו ספאם';
+        const cleaned = rawName.replace(/^ספאם\s*[-–:]?\s*/i, '').trim();
+        return cleaned || 'קו ספאם';
     }
 
     function formatContactName(company) {
-        const cleanName = company.replace(/^ספאם\s*-\s*/i, '').trim();
+        const cleanName = cleanCompanyName(company);
         return `ספאם-${cleanName}`;
     }
 
@@ -814,6 +989,244 @@
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+
+    /* פענוח קובצי VCF ו-CSV */
+    function decodeQuotedPrintableUTF8(str) {
+        try {
+            const cleaned = str.replace(/=\r?\n/g, '');
+            const bytes = [];
+            for (let i = 0; i < cleaned.length; i++) {
+                if (cleaned[i] === '=' && /^[0-9A-Fa-f]{2}$/.test(cleaned.substr(i + 1, 2))) {
+                    bytes.push(parseInt(cleaned.substr(i + 1, 2), 16));
+                    i += 2;
+                } else {
+                    bytes.push(cleaned.charCodeAt(i));
+                }
+            }
+            return new TextDecoder('utf-8').decode(new Uint8Array(bytes));
+        } catch (e) {
+            return str;
+        }
+    }
+
+    function parseVCFContent(text) {
+        // איחוד שורות המשך בקובצי vCard
+        const unfolded = text
+            .replace(/=\r?\n/g, '')
+            .replace(/\r?\n[ \t]/g, '');
+
+        const blocks = unfolded.split(/BEGIN:VCARD/i);
+        const results = [];
+
+        blocks.forEach(block => {
+            if (!/END:VCARD/i.test(block)) return;
+            const lines = block.split(/\r?\n/);
+            let fnName = '';
+            let nName = '';
+            const phones = [];
+
+            lines.forEach(line => {
+                const colonIdx = line.indexOf(':');
+                if (colonIdx === -1) return;
+                const keyPart = line.slice(0, colonIdx).toUpperCase();
+                let valPart = line.slice(colonIdx + 1).trim();
+                if (!valPart) return;
+
+                if (keyPart.includes('QUOTED-PRINTABLE')) {
+                    valPart = decodeQuotedPrintableUTF8(valPart);
+                }
+
+                const baseProp = keyPart.split(';')[0];
+                if (baseProp === 'FN') {
+                    fnName = valPart;
+                } else if (baseProp === 'N' && !nName) {
+                    nName = valPart.split(';').filter(Boolean).join(' ').trim();
+                } else if (baseProp === 'TEL') {
+                    const norm = normalizePhone(valPart);
+                    if (norm.length >= 7 && /\d{7,}/.test(norm)) {
+                        phones.push(norm);
+                    }
+                }
+            });
+
+            const company = cleanCompanyName(fnName || nName);
+            phones.forEach(phone => {
+                results.push({ phone, company });
+            });
+        });
+
+        return results;
+    }
+
+    function parseCSVContent(text) {
+        const cleanText = text.replace(/^\uFEFF/, '');
+        const lines = cleanText.split(/\r?\n/).filter(l => l.trim());
+        const results = [];
+
+        lines.forEach((line, idx) => {
+            // פיצול CSV עם תמיכה במירכאות
+            const cols = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    cols.push(current.trim());
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            cols.push(current.trim());
+
+            // דילוג על שורת כותרת
+            if (idx === 0 && /name|phone|טלפון|שם/i.test(line) && !/\d{7,}/.test(line)) {
+                return;
+            }
+
+            let foundPhone = '';
+            let foundName = '';
+            cols.forEach(col => {
+                const norm = normalizePhone(col);
+                if (!foundPhone && norm.length >= 7 && /^\+?\d+$/.test(norm)) {
+                    foundPhone = norm;
+                } else if (!foundName && col && !/^(spam|ספאם)$/i.test(col)) {
+                    foundName = col;
+                }
+            });
+
+            if (foundPhone) {
+                results.push({
+                    phone: foundPhone,
+                    company: cleanCompanyName(foundName)
+                });
+            }
+        });
+
+        return results;
+    }
+
+    function handleContactsFileSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        document.getElementById('fileLabelText').textContent = `נבחר קובץ: ${file.name}`;
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const content = e.target.result || '';
+            const isCSV = file.name.toLowerCase().endsWith('.csv') && !/BEGIN:VCARD/i.test(content);
+            const rawEntries = isCSV ? parseCSVContent(content) : parseVCFContent(content);
+
+            const existingSet = new Set(spamList.map(item => item.phone));
+            const seenInFile = new Set();
+            const newEntries = [];
+            let duplicateCount = 0;
+
+            rawEntries.forEach(entry => {
+                if (seenInFile.has(entry.phone)) return;
+                seenInFile.add(entry.phone);
+
+                if (existingSet.has(entry.phone)) {
+                    duplicateCount++;
+                } else {
+                    newEntries.push(entry);
+                }
+            });
+
+            parsedBulkContacts = newEntries;
+
+            const previewBox = document.getElementById('bulkPreviewBox');
+            const previewList = document.getElementById('bulkPreviewList');
+            const newCountText = document.getElementById('bulkNewCountText');
+            const dupCountText = document.getElementById('bulkDupCountText');
+            const submitBtn = document.getElementById('bulkSubmitBtn');
+
+            previewBox.style.display = 'block';
+            previewList.innerHTML = '';
+
+            if (rawEntries.length === 0) {
+                newCountText.textContent = 'לא נמצאו מספרי טלפון תקינים בקובץ.';
+                newCountText.style.color = '#fca5a5';
+                dupCountText.textContent = '';
+                submitBtn.disabled = true;
+                return;
+            }
+
+            newCountText.style.color = '#6ee7b7';
+            newCountText.textContent = `✓ נמצאו ${newEntries.length} מספרים חדשים להוספה`;
+            dupCountText.textContent = duplicateCount > 0 ? `(${duplicateCount} כבר קיימים במאגר)` : '';
+
+            newEntries.slice(0, 50).forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'bulk-preview-item';
+                row.innerHTML = `
+                    <span>${escapeHtml(item.company)}</span>
+                    <span class="num">${escapeHtml(item.phone)}</span>
+                `;
+                previewList.appendChild(row);
+            });
+
+            if (newEntries.length > 50) {
+                const moreRow = document.createElement('div');
+                moreRow.style.textAlign = 'center';
+                moreRow.style.fontSize = '0.8rem';
+                moreRow.style.color = 'var(--text-muted)';
+                moreRow.textContent = `ועוד ${newEntries.length - 50} מספרים נוספים...`;
+                previewList.appendChild(moreRow);
+            }
+
+            submitBtn.disabled = newEntries.length === 0;
+            submitBtn.textContent = newEntries.length > 0
+                ? `ייבא ${newEntries.length} מספרים למאגר`
+                : 'כל המספרים בקובץ כבר קיימים';
+        };
+
+        reader.readAsText(file, 'UTF-8');
+    }
+
+    async function submitBulkContacts() {
+        if (parsedBulkContacts.length === 0) return;
+
+        const btn = document.getElementById('bulkSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'מייבא מספרים...';
+
+        const today = new Date().toLocaleDateString('he-IL');
+        const entriesToAdd = parsedBulkContacts.map(item => ({
+            phone: item.phone,
+            company: item.company,
+            date: today
+        }));
+
+        spamList = [...entriesToAdd.slice().reverse(), ...spamList];
+        localStorage.setItem('spam_contacts_db', JSON.stringify(spamList));
+        renderTable();
+
+        if (SHARED_API_URL) {
+            for (const entry of entriesToAdd) {
+                try {
+                    await fetch(SHARED_API_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: 'add', ...entry })
+                    });
+                } catch (err) {
+                    console.error('שגיאת סנכרון בייבוא מרוכז:', err);
+                }
+            }
+        }
+
+        const addedCount = entriesToAdd.length;
+        closeAddSpamModal();
+        showToast(`נוספו בהצלחה ${addedCount} מספרי ספאם למאגר!`);
     }
 
     function renderTable() {
@@ -872,7 +1285,7 @@
     document.getElementById('spamForm').addEventListener('submit', async function(e) {
         e.preventDefault();
         const phone = normalizePhone(document.getElementById('phoneInput').value);
-        const company = document.getElementById('companyInput').value.trim();
+        const company = cleanCompanyName(document.getElementById('companyInput').value.trim());
 
         if (phone.length < 7) {
             alert('נא להזין מספר טלפון תקין');
