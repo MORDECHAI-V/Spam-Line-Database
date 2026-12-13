@@ -8,8 +8,8 @@
     <link rel="canonical" href="https://spam-line.vercel.app/">
 
     <!-- אייקון האתר -->
-    <link rel="icon" type="image/png" href="icon.png">
-    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="icon" type="image/png" href="/icon.png">
+    <link rel="apple-touch-icon" href="/icon.png">
 
     <!-- תגיות שיתוף (Open Graph) -->
     <meta property="og:type" content="website">
@@ -19,23 +19,32 @@
     <meta property="og:url" content="https://spam-line.vercel.app/">
     <meta property="og:image" content="https://spam-line.vercel.app/icon.png">
 
-    <!-- נתונים מובנים לגוגל (Schema.org) -->
+    <!-- נתונים מובנים לגוגל (Schema.org) - שם האתר והאפליקציה -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "סטופינג - מאגר קווי ספאם",
-      "url": "https://spam-line.vercel.app/",
-      "description": "רשימה מתעדכנת של מספרי ספאם טלמרקטינג וצנתוקים להכנסה מהירה לרשימת דחייה",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "inLanguage": "he",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "ILS"
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "סטופינג",
+        "alternateName": "סטופינג - מאגר קווי ספאם",
+        "url": "https://spam-line.vercel.app/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "סטופינג - מאגר קווי ספאם",
+        "url": "https://spam-line.vercel.app/",
+        "description": "רשימה מתעדכנת של מספרי ספאם טלמרקטינג וצנתוקים להכנסה מהירה לרשימת דחייה",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "he",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ILS"
+        }
       }
-    }
+    ]
     </script>
 
     <style>
@@ -74,9 +83,25 @@
 
         header {
             text-align: center;
-            padding: 28px 12px 24px 12px;
+            padding: 24px 12px 24px 12px;
             border-bottom: 1px solid var(--border);
             margin-bottom: 24px;
+        }
+
+        .header-logo {
+            width: 88px;
+            height: 88px;
+            border-radius: 22px;
+            object-fit: cover;
+            margin: 0 auto 14px auto;
+            display: block;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.25s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.04);
         }
 
         header h1 {
@@ -397,6 +422,49 @@
             margin-bottom: 8px;
         }
 
+        /* אזור תוכן קבוע ל-SEO ושאלות נפוצות */
+        .seo-info-section {
+            margin-top: 24px;
+        }
+
+        .seo-info-section h2 {
+            font-size: 1.18rem;
+            margin: 0 0 12px 0;
+            color: #e4e4e7;
+        }
+
+        .seo-info-section p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin: 0 0 14px 0;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .faq-item {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .faq-item h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.98rem;
+            color: #93c5fd;
+        }
+
+        .faq-item p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #d4d4d8;
+        }
+
         /* אזור משוב למנהל */
         .feedback-section {
             margin-top: 28px;
@@ -694,6 +762,7 @@
 
 <div class="container">
     <header>
+        <img src="icon.png" alt="לוגו סטופינג - מאגר קווי ספאם" class="header-logo">
         <h1>ברוכים הבאים ל<span>סטופינג</span></h1>
         <p>רשימת אנשי קשר של קווי הספאם להורדה והכנסה לרשימת דחייה</p>
         <p class="seo-desc">רשימה מתעדכנת של מספרי ספאם טלמרקטינג וצנתוקים להכנסה מהירה לרשימת דחייה</p>
@@ -742,6 +811,30 @@
                 <button type="button" class="tab-btn" onclick="showGuide('android', this)">סמארטפון / אנדרואיד</button>
             </div>
             <div id="guideBox" class="guide-content"></div>
+        </div>
+    </section>
+
+    <!-- תוכן אינפורמטיבי קבוע לשיפור דירוג בגוגל (SEO) -->
+    <section class="card seo-info-section">
+        <h2>למה להשתמש במאגר קווי הספאם של סטופינג?</h2>
+        <p>
+            <strong>סטופינג</strong> הוא מאגר שיתופי וחינמי שנועד לשים סוף לצנתוקים, שיחות טלמרקטינג מוקלטות ושיחות ספאם מטרידות. 
+            במקום להקליד ידנית עשרות מספרים לרשימת הדחייה בפלאפון, ניתן להוריד בלחיצה אחת קובץ אנשי קשר (VCF) המותאם במיוחד למכשירי נוקיה, Q5, Q7, 4x4 וסמארטפונים, ולחסום את כולם בבת אחת.
+        </p>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>איך חוסמים צנתוקים בפלאפון כשר או בנוקיה ללא אינטרנט?</h3>
+                <p>מייצאים מהאתר קובץ VCF תואם למכשיר (נוקיה או MTK), מעבירים אותו לכרטיס הזיכרון או בבלוטות', מייבאים לאנשי הקשר תחת הקידומת <code>ספאם-</code> ומוסיפים אותם לרשימה השחורה (Blacklist) בהגדרות השיחה.</p>
+            </div>
+            <div class="faq-item">
+                <h3>האם הרשימה מתעדכנת במספרים חדשים?</h3>
+                <p>כן. המאגר מבוסס על דיווחי משתמשים בזמן אמת — כל גולש יכול לדווח על מספר ספאם בודד או להעלות קובץ אנשי קשר שלם של מספרים שחסם בעצמו.</p>
+            </div>
+            <div class="faq-item">
+                <h3>מה עושים אם מספר לגיטימי הוכנס בטעות לרשימה?</h3>
+                <p>ליד כל מספר בטבלה מופיע כפתור <strong>"דווח שתקין"</strong>. לחיצה עליו מעבירה פנייה מיידית למנהל האתר לבדיקה והסרת המספר מהמאגר.</p>
+            </div>
         </div>
     </section>
 
@@ -1011,7 +1104,6 @@
     }
 
     function parseVCFContent(text) {
-        // איחוד שורות המשך בקובצי vCard
         const unfolded = text
             .replace(/=\r?\n/g, '')
             .replace(/\r?\n[ \t]/g, '');
@@ -1065,7 +1157,6 @@
         const results = [];
 
         lines.forEach((line, idx) => {
-            // פיצול CSV עם תמיכה במירכאות
             const cols = [];
             let current = '';
             let inQuotes = false;
@@ -1087,7 +1178,6 @@
             }
             cols.push(current.trim());
 
-            // דילוג על שורת כותרת
             if (idx === 0 && /name|phone|טלפון|שם/i.test(line) && !/\d{7,}/.test(line)) {
                 return;
             }
