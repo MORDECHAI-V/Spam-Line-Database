@@ -63,6 +63,10 @@
             --border: #323238;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         * {
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -72,60 +76,172 @@
             background-color: var(--bg-main);
             color: var(--text-main);
             margin: 0;
-            padding: 20px 16px 48px 16px;
+            padding: 24px 16px 56px 16px;
             line-height: 1.5;
         }
 
+        /* תפריט ניווט נקי בצד ימין ללא חלונית */
+        .side-nav {
+            position: fixed;
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 90;
+        }
+
+        .side-nav-link {
+            text-decoration: none;
+            color: #71717a;
+            font-size: 0.96rem;
+            font-weight: 500;
+            padding: 3px 12px 3px 0;
+            border-right: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .side-nav-link:hover {
+            color: #e4e4e7;
+            transform: translateX(-2px);
+        }
+
+        .side-nav-link.active {
+            color: #ffffff;
+            font-weight: 800;
+            border-right-color: var(--accent);
+        }
+
         .container {
-            max-width: 880px;
+            max-width: 860px;
             margin: 0 auto;
         }
 
+        /* התאמה למסכים בינוניים וקטנים כדי שהתפריט הימני לא יסתיר תוכן */
+        @media (max-width: 1200px) {
+            .container {
+                margin-right: 155px;
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 820px) {
+            body {
+                padding-top: 56px;
+            }
+
+            .side-nav {
+                top: 0;
+                right: 0;
+                left: 0;
+                transform: none;
+                flex-direction: row;
+                justify-content: center;
+                gap: 18px;
+                padding: 12px 10px;
+                background: linear-gradient(to bottom, rgba(24, 24, 27, 0.96), rgba(24, 24, 27, 0.85), transparent);
+            }
+
+            .side-nav-link {
+                font-size: 0.88rem;
+                padding: 2px 4px 4px 4px;
+                border-right: none;
+                border-bottom: 2px solid transparent;
+            }
+
+            .side-nav-link:hover {
+                transform: none;
+            }
+
+            .side-nav-link.active {
+                border-right-color: transparent;
+                border-bottom-color: var(--accent);
+            }
+
+            .container {
+                margin: 0 auto;
+            }
+        }
+
+        /* אזור כותרת ולוגו (אודות) */
         header {
             text-align: center;
-            padding: 24px 12px 24px 12px;
+            padding: 18px 12px 26px 12px;
             border-bottom: 1px solid var(--border);
             margin-bottom: 24px;
-        }
-
-        .header-logo {
-            width: 88px;
-            height: 88px;
-            border-radius: 22px;
-            object-fit: cover;
-            margin: 0 auto 14px auto;
-            display: block;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-            transition: transform 0.25s ease;
-        }
-
-        .header-logo:hover {
-            transform: scale(1.04);
+            scroll-margin-top: 70px;
         }
 
         header h1 {
             margin: 0 0 10px 0;
-            font-size: 2.1rem;
-            font-weight: 800;
+            font-size: clamp(2.6rem, 5.5vw, 3.6rem);
+            font-weight: 900;
             color: #ffffff;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.8px;
+            line-height: 1.15;
         }
 
         header h1 span {
             color: #60a5fa;
         }
 
-        header p {
-            margin: 0;
+        header p.hero-subtitle {
+            margin: 0 auto 20px auto;
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 1.08rem;
+            max-width: 600px;
+        }
+
+        /* מעטפת הלוגו עם שכבת העשן והאש הריאליסטיים */
+        .logo-fx-stage {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        #logoFxCanvas {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            left: 50%;
+            top: 52%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .header-logo {
+            position: relative;
+            z-index: 2;
+            width: 98px;
+            height: 98px;
+            border-radius: 24px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            will-change: transform, filter, box-shadow;
+            transition: border-color 0.4s ease;
         }
 
         header p.seo-desc {
-            margin-top: 8px;
-            font-size: 0.95rem;
+            margin: 0;
+            font-size: 0.96rem;
             color: #d4d4d8;
+            font-weight: 500;
+        }
+
+        .scroll-section {
+            scroll-margin-top: 70px;
         }
 
         .card {
@@ -272,12 +388,33 @@
             margin-bottom: 14px;
         }
 
+        /* חלונית הרשימה מציגה 4 מספרים ראשונים + גלילה פנימית */
         .table-wrapper {
             overflow-x: auto;
-            max-height: 430px;
+            overflow-y: auto;
+            max-height: 242px;
             border-radius: 14px;
             border: 1px solid var(--border);
             background-color: var(--bg-input);
+        }
+
+        .table-wrapper::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #18181c;
+            border-radius: 8px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 8px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
         }
 
         table {
@@ -287,7 +424,7 @@
         }
 
         th, td {
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-bottom: 1px solid var(--border);
             vertical-align: middle;
         }
@@ -299,6 +436,10 @@
             font-size: 0.88rem;
             color: var(--text-muted);
             z-index: 2;
+        }
+
+        tbody tr {
+            height: 49px;
         }
 
         tr:hover {
@@ -760,86 +901,102 @@
 </head>
 <body>
 
+<!-- תפריט ניווט נקי בצד ימין (ללא חלונית) -->
+<nav class="side-nav" aria-label="ניווט מהיר בדף">
+    <a href="#section-about" class="side-nav-link active" data-target="section-about">אודות</a>
+    <a href="#section-spam-list" class="side-nav-link" data-target="section-spam-list">רשימת הספאם</a>
+    <a href="#section-guide" class="side-nav-link" data-target="section-guide">מדריך</a>
+    <a href="#section-feedback" class="side-nav-link" data-target="section-feedback">משוב</a>
+</nav>
+
 <div class="container">
-    <header>
-        <img src="icon.png" alt="לוגו סטופינג - מאגר קווי ספאם" class="header-logo">
+    <!-- 1. אודות: כותרת גדולה -> תת כותרת -> לוגו עם אפקט עשן ואש -> תיאור הרשימה -->
+    <header id="section-about" class="scroll-section">
         <h1>ברוכים הבאים ל<span>סטופינג</span></h1>
-        <p>רשימת אנשי קשר של קווי הספאם להורדה והכנסה לרשימת דחייה</p>
-        <p class="seo-desc">רשימה מתעדכנת של מספרי ספאם טלמרקטינג וצנתוקים להכנסה מהירה לרשימת דחייה</p>
+        <p class="hero-subtitle">רשימת אנשי קשר של קווי הספאם להורדה והכנסה לרשימת דחייה</p>
+        <div class="logo-fx-stage" id="logoFxStage">
+            <canvas id="logoFxCanvas" width="380" height="380"></canvas>
+            <img src="icon.png" alt="לוגו סטופינג - מאגר קווי ספאם" class="header-logo" id="headerLogo">
+        </div>
+        <p class="seo-desc">רשימה מתעדכנת של מספרי ספאם, טלמרקטינג וצנתוקים להכנסה מהירה לרשימת דחייה</p>
     </header>
 
-    <!-- טבלת המספרים + כפתור דיווח מעליה בצד שמאל -->
-    <section class="card">
-        <div class="table-top-bar">
-            <h2>📋 מאגר המספרים <span class="count-pill"><span id="countBadge">0</span> מספרים</span></h2>
-            <button type="button" class="btn btn-add-spam" onclick="openAddSpamModal()">➕ דווח על קו ספאם</button>
-        </div>
+    <!-- 2. רשימת הספאם: חלונית המספרים (מציגה 4 ראשונים עם גלילה) + כפתור הורדה -->
+    <div id="section-spam-list" class="scroll-section">
+        <section class="card">
+            <div class="table-top-bar">
+                <h2>מאגר המספרים <span class="count-pill"><span id="countBadge">0</span> מספרים</span></h2>
+                <button type="button" class="btn btn-add-spam" onclick="openAddSpamModal()">➕ דווח על קו ספאם</button>
+            </div>
 
-        <input type="text" id="searchInput" class="search-bar" placeholder="חיפוש לפי מספר טלפון או שם חברה..." onkeyup="renderTable()">
-        
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>מספר טלפון</th>
-                        <th>שם המפרסם / חברה</th>
-                        <th>שם באיש קשר</th>
-                        <th>תאריך</th>
-                        <th>פעולות</th>
-                    </tr>
-                </thead>
-                <tbody id="spamTableBody"></tbody>
-            </table>
-        </div>
-    </section>
+            <input type="text" id="searchInput" class="search-bar" placeholder="חיפוש לפי מספר טלפון או שם חברה..." onkeyup="renderTable()">
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>מספר טלפון</th>
+                            <th>שם המפרסם / חברה</th>
+                            <th>שם באיש קשר</th>
+                            <th>תאריך</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spamTableBody"></tbody>
+                </table>
+            </div>
+        </section>
 
-    <!-- כפתור רחב להורדת הרשימה -->
-    <button type="button" class="btn btn-download-wide" onclick="openExportModal()">
-        הורד רשימה לאנשי הקשר
-    </button>
-
-    <!-- אקורדיון: איך להשתמש בקובץ -->
-    <section class="card accordion-card" id="guideAccordion">
-        <button type="button" class="accordion-header" onclick="toggleGuideAccordion()">
-            <span>איך להשתמש בקובץ</span>
-            <span class="accordion-arrow">▼</span>
+        <!-- כפתור רחב להורדת הרשימה -->
+        <button type="button" class="btn btn-download-wide" onclick="openExportModal()">
+            הורד רשימה לאנשי הקשר
         </button>
-        <div class="accordion-body">
-            <div class="guide-tabs">
-                <button type="button" class="tab-btn active" onclick="showGuide('nokia', this)">מכשירי נוקיה (215/225/235)</button>
-                <button type="button" class="tab-btn" onclick="showGuide('q5', this)">מכשירי Q5 / Q7 / 4x4</button>
-                <button type="button" class="tab-btn" onclick="showGuide('android', this)">סמארטפון / אנדרואיד</button>
-            </div>
-            <div id="guideBox" class="guide-content"></div>
-        </div>
-    </section>
+    </div>
 
-    <!-- תוכן אינפורמטיבי קבוע לשיפור דירוג בגוגל (SEO) -->
-    <section class="card seo-info-section">
-        <h2>למה להשתמש במאגר קווי הספאם של סטופינג?</h2>
-        <p>
-            <strong>סטופינג</strong> הוא מאגר שיתופי וחינמי שנועד לשים סוף לצנתוקים, שיחות טלמרקטינג מוקלטות ושיחות ספאם מטרידות. 
-            במקום להקליד ידנית עשרות מספרים לרשימת הדחייה בפלאפון, ניתן להוריד בלחיצה אחת קובץ אנשי קשר (VCF) המותאם במיוחד למכשירי נוקיה, Q5, Q7, 4x4 וסמארטפונים, ולחסום את כולם בבת אחת.
-        </p>
+    <!-- 3. מדריך: איך להשתמש בקובץ + הסברים ושאלות נפוצות -->
+    <div id="section-guide" class="scroll-section">
+        <section class="card accordion-card" id="guideAccordion">
+            <button type="button" class="accordion-header" onclick="toggleGuideAccordion()">
+                <span>איך להשתמש בקובץ</span>
+                <span class="accordion-arrow">▼</span>
+            </button>
+            <div class="accordion-body">
+                <div class="guide-tabs">
+                    <button type="button" class="tab-btn active" onclick="showGuide('nokia', this)">מכשירי נוקיה (215/225/235)</button>
+                    <button type="button" class="tab-btn" onclick="showGuide('q5', this)">מכשירי Q5 / Q7 / 4x4</button>
+                    <button type="button" class="tab-btn" onclick="showGuide('android', this)">סמארטפון / אנדרואיד</button>
+                </div>
+                <div id="guideBox" class="guide-content"></div>
+            </div>
+        </section>
 
-        <div class="faq-list">
-            <div class="faq-item">
-                <h3>איך חוסמים צנתוקים בפלאפון כשר או בנוקיה ללא אינטרנט?</h3>
-                <p>מייצאים מהאתר קובץ VCF תואם למכשיר (נוקיה או MTK), מעבירים אותו לכרטיס הזיכרון או בבלוטות', מייבאים לאנשי הקשר תחת הקידומת <code>ספאם-</code> ומוסיפים אותם לרשימה השחורה (Blacklist) בהגדרות השיחה.</p>
-            </div>
-            <div class="faq-item">
-                <h3>האם הרשימה מתעדכנת במספרים חדשים?</h3>
-                <p>כן. המאגר מבוסס על דיווחי משתמשים בזמן אמת — כל גולש יכול לדווח על מספר ספאם בודד או להעלות קובץ אנשי קשר שלם של מספרים שחסם בעצמו.</p>
-            </div>
-            <div class="faq-item">
-                <h3>מה עושים אם מספר לגיטימי הוכנס בטעות לרשימה?</h3>
-                <p>ליד כל מספר בטבלה מופיע כפתור <strong>"דווח שתקין"</strong>. לחיצה עליו מעבירה פנייה מיידית למנהל האתר לבדיקה והסרת המספר מהמאגר.</p>
-            </div>
-        </div>
-    </section>
+        <!-- תוכן אינפורמטיבי קבוע לשיפור דירוג בגוגל (SEO) -->
+        <section class="card seo-info-section">
+            <h2>למה להשתמש במאגר קווי הספאם של סטופינג?</h2>
+            <p>
+                <strong>סטופינג</strong> הוא מאגר שיתופי וחינמי שנועד לשים סוף לצנתוקים, שיחות טלמרקטינג מוקלטות ושיחות ספאם מטרידות. 
+                במקום להקליד ידנית עשרות מספרים לרשימת הדחייה בפלאפון, ניתן להוריד בלחיצה אחת קובץ אנשי קשר (VCF) המותאם במיוחד למכשירי נוקיה, Q5, Q7, 4x4 וסמארטפונים, ולחסום את כולם בבת אחת.
+            </p>
 
-    <!-- משוב ופנייה למנהל -->
-    <section class="feedback-section">
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>איך חוסמים צנתוקים בפלאפון כשר או בנוקיה ללא אינטרנט?</h3>
+                    <p>מייצאים מהאתר קובץ VCF תואם למכשיר (נוקיה או MTK), מעבירים אותו לכרטיס הזיכרון או בבלוטות', מייבאים לאנשי הקשר תחת הקידומת <code>ספאם-</code> ומוסיפים אותם לרשימה השחורה (Blacklist) בהגדרות השיחה.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>האם הרשימה מתעדכנת במספרים חדשים?</h3>
+                    <p>כן. המאגר מבוסס על דיווחי משתמשים בזמן אמת — כל גולש יכול לדווח על מספר ספאם בודד או להעלות קובץ אנשי קשר שלם של מספרים שחסם בעצמו.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>מה עושים אם מספר לגיטימי הוכנס בטעות לרשימה?</h3>
+                    <p>ליד כל מספר בטבלה מופיע כפתור <strong>"דווח שתקין"</strong>. לחיצה עליו מעבירה פנייה מיידית למנהל האתר לבדיקה והסרת המספר מהמאגר.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 4. משוב ופנייה למנהל -->
+    <section id="section-feedback" class="feedback-section scroll-section">
         <div class="feedback-intro">
             <h2>נשמח לשמוע משוב</h2>
             <p>לשליחת פנייה למנהל</p>
@@ -999,6 +1156,437 @@
             </ol>
         `
     };
+
+    /* =====================================================================
+       מנוע פיזיקלי לעשן ואש ריאליסטיים על הלוגו בריחוף עכבר
+       ===================================================================== */
+    (function initRealisticLogoFireFX() {
+        const stage = document.getElementById('logoFxStage');
+        const logo = document.getElementById('headerLogo');
+        const canvas = document.getElementById('logoFxCanvas');
+        if (!stage || !logo || !canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        // יצירת טקסטורות אורגניות רכות לעשן וללהבות
+        function createSmokeSprite() {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const x = c.getContext('2d');
+            const blobs = [
+                { dx: 64, dy: 64, r: 58, a: 0.22 },
+                { dx: 48, dy: 54, r: 40, a: 0.16 },
+                { dx: 80, dy: 58, r: 38, a: 0.16 },
+                { dx: 58, dy: 78, r: 42, a: 0.14 },
+                { dx: 74, dy: 44, r: 32, a: 0.12 }
+            ];
+            blobs.forEach(b => {
+                const g = x.createRadialGradient(b.dx, b.dy, 2, b.dx, b.dy, b.r);
+                g.addColorStop(0, `rgba(215, 220, 228, ${b.a})`);
+                g.addColorStop(0.45, `rgba(155, 162, 174, ${b.a * 0.65})`);
+                g.addColorStop(0.78, `rgba(95, 100, 110, ${b.a * 0.25})`);
+                g.addColorStop(1, 'rgba(60, 64, 72, 0)');
+                x.fillStyle = g;
+                x.beginPath();
+                x.arc(b.dx, b.dy, b.r, 0, Math.PI * 2);
+                x.fill();
+            });
+            return c;
+        }
+
+        function createDarkSmokeSprite() {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const x = c.getContext('2d');
+            const blobs = [
+                { dx: 64, dy: 64, r: 58, a: 0.28 },
+                { dx: 50, dy: 52, r: 38, a: 0.2 },
+                { dx: 78, dy: 60, r: 36, a: 0.2 }
+            ];
+            blobs.forEach(b => {
+                const g = x.createRadialGradient(b.dx, b.dy, 2, b.dx, b.dy, b.r);
+                g.addColorStop(0, `rgba(48, 46, 52, ${b.a})`);
+                g.addColorStop(0.5, `rgba(34, 34, 38, ${b.a * 0.65})`);
+                g.addColorStop(1, 'rgba(24, 24, 27, 0)');
+                x.fillStyle = g;
+                x.beginPath();
+                x.arc(b.dx, b.dy, b.r, 0, Math.PI * 2);
+                x.fill();
+            });
+            return c;
+        }
+
+        function createFlameSprite(inner, mid, outer) {
+            const c = document.createElement('canvas');
+            c.width = 96;
+            c.height = 96;
+            const x = c.getContext('2d');
+            const g = x.createRadialGradient(48, 54, 2, 48, 48, 44);
+            g.addColorStop(0, inner);
+            g.addColorStop(0.32, mid);
+            g.addColorStop(0.7, outer);
+            g.addColorStop(1, 'rgba(180, 20, 0, 0)');
+            x.fillStyle = g;
+            x.beginPath();
+            x.arc(48, 48, 44, 0, Math.PI * 2);
+            x.fill();
+            return c;
+        }
+
+        const lightSmokeTex = createSmokeSprite();
+        const darkSmokeTex = createDarkSmokeSprite();
+        const flameCoreTex = createFlameSprite('rgba(255,255,235,0.95)', 'rgba(255,215,90,0.75)', 'rgba(255,110,15,0.25)');
+        const flameBodyTex = createFlameSprite('rgba(255,195,70,0.85)', 'rgba(255,95,12,0.55)', 'rgba(210,30,0,0.18)');
+
+        let isHovering = false;
+        let hoverDuration = 0; // בשניות
+        let lastTime = performance.now();
+        let rafId = null;
+
+        const smokeParticles = [];
+        const flameParticles = [];
+        const emberParticles = [];
+
+        const CX = 190;
+        const CY = 198;
+        const LOGO_HALF = 47;
+
+        function randomEdgePoint(allSides) {
+            if (!allSides) {
+                // בשלב העשן: יוצא בעיקר מהחלק העליון ומהחרכים בצדדים
+                const side = Math.random();
+                if (side < 0.65) {
+                    return {
+                        x: CX + (Math.random() - 0.5) * 86,
+                        y: CY - LOGO_HALF + (Math.random() - 0.5) * 14,
+                        nx: (Math.random() - 0.5) * 0.35,
+                        ny: -1
+                    };
+                } else if (side < 0.825) {
+                    return {
+                        x: CX - LOGO_HALF + (Math.random() - 0.5) * 8,
+                        y: CY + (Math.random() - 0.5) * 76,
+                        nx: -0.65,
+                        ny: -0.75
+                    };
+                } else {
+                    return {
+                        x: CX + LOGO_HALF + (Math.random() - 0.5) * 8,
+                        y: CY + (Math.random() - 0.5) * 76,
+                        nx: 0.65,
+                        ny: -0.75
+                    };
+                }
+            } else {
+                // בשלב הבערה המלאה (אחרי 5 שניות): אש מכל 4 הכיוונים סביב הלוגו
+                const edge = Math.floor(Math.random() * 4);
+                const t = (Math.random() - 0.5) * 92;
+                if (edge === 0) return { x: CX + t, y: CY - LOGO_HALF, nx: (Math.random() - 0.5) * 0.4, ny: -1 };
+                if (edge === 1) return { x: CX + t, y: CY + LOGO_HALF, nx: (Math.random() - 0.5) * 0.8, ny: 0.45 };
+                if (edge === 2) return { x: CX - LOGO_HALF, y: CY + t, nx: -0.95, ny: -0.35 };
+                return { x: CX + LOGO_HALF, y: CY + t, nx: 0.95, ny: -0.35 };
+            }
+        }
+
+        function spawnSmoke(intensity, isBurning) {
+            const p = randomEdgePoint(isBurning);
+            smokeParticles.push({
+                x: p.x,
+                y: p.y,
+                vx: p.nx * (8 + Math.random() * 14) + (Math.random() - 0.5) * 10,
+                vy: -(24 + intensity * 38 + Math.random() * 22),
+                size: 20 + Math.random() * 18,
+                grow: 26 + intensity * 28,
+                life: 0,
+                maxLife: 1.5 + Math.random() * 1.1,
+                alpha: (0.22 + intensity * 0.34) * (0.7 + Math.random() * 0.4),
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 1.4,
+                seed: Math.random() * 100,
+                dark: isBurning && Math.random() < 0.62
+            });
+        }
+
+        function spawnFlame(fireLevel) {
+            const p = randomEdgePoint(true);
+            const isCore = Math.random() < 0.42;
+            flameParticles.push({
+                x: p.x + (Math.random() - 0.5) * 6,
+                y: p.y + (Math.random() - 0.5) * 6,
+                vx: p.nx * (18 + Math.random() * 26),
+                vy: p.ny * (22 + Math.random() * 32) - (38 + fireLevel * 45),
+                size: (isCore ? 18 : 26) + Math.random() * 16 * (0.6 + fireLevel * 0.5),
+                shrink: 22 + Math.random() * 16,
+                life: 0,
+                maxLife: 0.34 + Math.random() * 0.28,
+                alpha: 0.72 + Math.random() * 0.25,
+                seed: Math.random() * 100,
+                isCore
+            });
+        }
+
+        function spawnEmber() {
+            const p = randomEdgePoint(true);
+            emberParticles.push({
+                x: p.x,
+                y: p.y,
+                vx: p.nx * (25 + Math.random() * 45) + (Math.random() - 0.5) * 30,
+                vy: -(65 + Math.random() * 95),
+                size: 1.4 + Math.random() * 2.1,
+                life: 0,
+                maxLife: 0.55 + Math.random() * 0.65,
+                seed: Math.random() * 50
+            });
+        }
+
+        function updateAndDraw(now) {
+            const dt = Math.min((now - lastTime) / 1000, 0.05);
+            lastTime = now;
+
+            if (isHovering) {
+                hoverDuration += dt;
+            } else {
+                hoverDuration = Math.max(0, hoverDuration - dt * 2.4);
+            }
+
+            // שלב 1 (0–5 שניות): התחממות, רעידות ועשן שהולך ומתגבר
+            const smokeProgress = Math.min(hoverDuration / 5.0, 1.0);
+            // שלב 2 (אחרי 5 שניות): התלקחות מלאה מכל הכיוונים
+            const fireProgress = hoverDuration > 5.0 ? Math.min((hoverDuration - 5.0) / 1.1, 1.0) : 0;
+            const isBurning = fireProgress > 0.02;
+
+            // פליטת חלקיקים לפי העוצמה הנוכחית
+            if (isHovering && hoverDuration > 0.08) {
+                const smokeRate = (8 + Math.pow(smokeProgress, 1.4) * 44) * dt;
+                const smokeCount = Math.floor(smokeRate) + (Math.random() < (smokeRate % 1) ? 1 : 0);
+                for (let i = 0; i < smokeCount; i++) {
+                    spawnSmoke(smokeProgress, isBurning);
+                }
+
+                if (isBurning) {
+                    const flameRate = (45 + fireProgress * 95) * dt;
+                    const flameCount = Math.floor(flameRate) + (Math.random() < (flameRate % 1) ? 1 : 0);
+                    for (let i = 0; i < flameCount; i++) {
+                        spawnFlame(fireProgress);
+                    }
+
+                    const emberRate = (14 + fireProgress * 26) * dt;
+                    const emberCount = Math.floor(emberRate) + (Math.random() < (emberRate % 1) ? 1 : 0);
+                    for (let i = 0; i < emberCount; i++) {
+                        spawnEmber();
+                    }
+                }
+            }
+
+            // רעידות והתחממות ויזואלית של הלוגו עצמו
+            if (hoverDuration > 0.02) {
+                const shakeAmp = (0.6 + Math.pow(smokeProgress, 1.3) * 2.8 + fireProgress * 1.4);
+                const t = now * 0.055;
+                const sx = (Math.sin(t * 1.7) + Math.cos(t * 2.9)) * 0.5 * shakeAmp;
+                const sy = (Math.cos(t * 2.1) + Math.sin(t * 3.3)) * 0.5 * shakeAmp;
+                const sRot = Math.sin(t * 2.4) * (0.4 + smokeProgress * 1.8 + fireProgress * 1.2);
+                const scale = 1 + smokeProgress * 0.035 + fireProgress * 0.03;
+
+                logo.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) rotate(${sRot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+
+                if (isBurning) {
+                    const glow = 16 + fireProgress * 26;
+                    logo.style.boxShadow = `0 0 ${glow}px rgba(255, 110, 20, ${0.45 + fireProgress * 0.45}), 0 0 ${glow * 1.8}px rgba(255, 50, 0, ${0.25 + fireProgress * 0.35})`;
+                    logo.style.borderColor = `rgba(255, 165, 60, ${0.5 + fireProgress * 0.5})`;
+                    logo.style.filter = `brightness(${1 + fireProgress * 0.16}) contrast(${1 + fireProgress * 0.12}) saturate(${1 + fireProgress * 0.25})`;
+                } else {
+                    const heat = smokeProgress;
+                    logo.style.boxShadow = `0 8px 24px rgba(0, 0, 0, 0.5), 0 0 ${heat * 18}px rgba(255, 120, 40, ${heat * 0.35})`;
+                    logo.style.borderColor = `rgba(212, 175, 55, ${0.35 + heat * 0.35})`;
+                    logo.style.filter = `brightness(${1 + heat * 0.06})`;
+                }
+            } else {
+                logo.style.transform = '';
+                logo.style.boxShadow = '';
+                logo.style.borderColor = '';
+                logo.style.filter = '';
+            }
+
+            // ניקוי וציור על הקנבס
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. ציור עשן מתאבך (שכבה רגילה)
+            ctx.globalCompositeOperation = 'source-over';
+            for (let i = smokeParticles.length - 1; i >= 0; i--) {
+                const p = smokeParticles[i];
+                p.life += dt;
+                if (p.life >= p.maxLife) {
+                    smokeParticles.splice(i, 1);
+                    continue;
+                }
+                const ratio = p.life / p.maxLife;
+                const turbulence = Math.sin(now * 0.004 + p.seed + ratio * 5) * 18;
+                p.x += (p.vx + turbulence) * dt;
+                p.y += p.vy * dt;
+                p.vy *= 0.985;
+                p.size += p.grow * dt;
+                p.rot += p.vRot * dt;
+
+                const fadeIn = Math.min(ratio / 0.18, 1);
+                const fadeOut = Math.pow(1 - ratio, 1.35);
+                const alpha = p.alpha * fadeIn * fadeOut;
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, alpha);
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                const tex = p.dark ? darkSmokeTex : lightSmokeTex;
+                ctx.drawImage(tex, -p.size * 0.5, -p.size * 0.5, p.size, p.size);
+                ctx.restore();
+            }
+
+            // 2. ציור להבות ריאליסטיות (מיזוג אור Additive 'lighter')
+            if (flameParticles.length > 0 || emberParticles.length > 0) {
+                ctx.globalCompositeOperation = 'lighter';
+
+                // הילת חום כתומה מסביב ללוגו בזמן בערה
+                if (fireProgress > 0.01) {
+                    const aura = ctx.createRadialGradient(CX, CY, 34, CX, CY, 92);
+                    aura.addColorStop(0, `rgba(255, 140, 30, ${0.22 * fireProgress})`);
+                    aura.addColorStop(0.55, `rgba(255, 65, 10, ${0.14 * fireProgress})`);
+                    aura.addColorStop(1, 'rgba(255, 30, 0, 0)');
+                    ctx.fillStyle = aura;
+                    ctx.beginPath();
+                    ctx.arc(CX, CY, 92, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = flameParticles.length - 1; i >= 0; i--) {
+                    const f = flameParticles[i];
+                    f.life += dt;
+                    if (f.life >= f.maxLife) {
+                        flameParticles.splice(i, 1);
+                        continue;
+                    }
+                    const ratio = f.life / f.maxLife;
+                    const flicker = Math.sin(now * 0.018 + f.seed + ratio * 9) * 26;
+                    f.x += (f.vx * (1 - ratio * 0.5) + flicker) * dt;
+                    f.y += f.vy * dt;
+                    f.vy -= 42 * dt; // ציפה תרמית כלפי מעלה
+                    const curSize = Math.max(4, f.size - f.shrink * ratio * 0.55);
+                    const alpha = f.alpha * Math.sin(Math.min(ratio / 0.15, 1) * Math.PI * 0.5) * Math.pow(1 - ratio, 1.25);
+
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, alpha);
+                    ctx.translate(f.x, f.y);
+                    // מתיחה אנכית קלה כדי שלשונות האש ייראו טבעיות
+                    ctx.scale(0.82, 1.28);
+                    const tex = f.isCore ? flameCoreTex : flameBodyTex;
+                    ctx.drawImage(tex, -curSize * 0.5, -curSize * 0.5, curSize, curSize);
+                    ctx.restore();
+                }
+
+                // 3. גיצים עפים
+                for (let i = emberParticles.length - 1; i >= 0; i--) {
+                    const e = emberParticles[i];
+                    e.life += dt;
+                    if (e.life >= e.maxLife) {
+                        emberParticles.splice(i, 1);
+                        continue;
+                    }
+                    const ratio = e.life / e.maxLife;
+                    e.x += (e.vx + Math.sin(now * 0.012 + e.seed) * 35) * dt;
+                    e.y += e.vy * dt;
+                    e.vx *= 0.96;
+
+                    const alpha = (1 - ratio) * 0.95;
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.fillStyle = ratio < 0.4 ? '#fff4b8' : '#ff7b1c';
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.size * (1 - ratio * 0.4), 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            if (isHovering || hoverDuration > 0 || smokeParticles.length > 0 || flameParticles.length > 0 || emberParticles.length > 0) {
+                rafId = requestAnimationFrame(updateAndDraw);
+            } else {
+                rafId = null;
+            }
+        }
+
+        function startLoop() {
+            if (!rafId) {
+                lastTime = performance.now();
+                rafId = requestAnimationFrame(updateAndDraw);
+            }
+        }
+
+        stage.addEventListener('mouseenter', () => {
+            isHovering = true;
+            startLoop();
+        });
+
+        stage.addEventListener('mouseleave', () => {
+            isHovering = false;
+        });
+
+        // תמיכה גם בלחיצה ממושכת במובייל
+        stage.addEventListener('touchstart', () => {
+            isHovering = true;
+            startLoop();
+        }, { passive: true });
+
+        stage.addEventListener('touchend', () => {
+            isHovering = false;
+        });
+    })();
+
+    /* ניהול תפריט ניווט צף והדגשה לפי מיקום הגלילה */
+    function updateActiveNavLink() {
+        const navLinks = document.querySelectorAll('.side-nav-link');
+        const sectionIds = ['section-about', 'section-spam-list', 'section-guide', 'section-feedback'];
+        const viewportCenter = window.innerHeight * 0.42;
+        let currentSectionId = 'section-about';
+
+        if (window.scrollY < 40) {
+            currentSectionId = 'section-about';
+        } else if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 25) {
+            currentSectionId = 'section-feedback';
+        } else {
+            for (const id of sectionIds) {
+                const el = document.getElementById(id);
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= viewportCenter && rect.bottom >= viewportCenter) {
+                    currentSectionId = id;
+                    break;
+                }
+                if (rect.top <= viewportCenter) {
+                    currentSectionId = id;
+                }
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.dataset.target === currentSectionId);
+        });
+    }
+
+    document.querySelectorAll('.side-nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.dataset.target;
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+                if (targetId === 'section-guide') {
+                    document.getElementById('guideAccordion').classList.add('open');
+                }
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+    window.addEventListener('resize', updateActiveNavLink, { passive: true });
 
     /* ניהול חלוניות קופצות ואקורדיון */
     function openAddSpamModal() {
@@ -1573,6 +2161,7 @@
                 spamList = data;
                 localStorage.setItem('spam_contacts_db', JSON.stringify(spamList));
                 renderTable();
+                updateActiveNavLink();
             }
         } catch (err) {
             console.error('שגיאה בטעינת מאגר שיתופי:', err);
@@ -1581,6 +2170,7 @@
 
     renderTable();
     showGuide('nokia', document.querySelector('.tab-btn'));
+    updateActiveNavLink();
     loadSharedData();
 </script>
 
