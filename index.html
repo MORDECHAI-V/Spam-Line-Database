@@ -2100,10 +2100,10 @@
         setTimeout(() => toast.classList.remove('show'), 3500);
     }
 
-    function formatContactName(company) {
-        const cleanName = cleanCompanyName(company);
-        return `ספאם-${cleanName}`;
-    }
+   function formatContactName(company) {
+       const cleanName = cleanCompanyName(company).replace(/^[\s\u200E\u200F\u202A-\u202E]+/, '');
+       return `ספאם-${cleanName}`.trim();
+   }
 
     function escapeHtml(text) {
         const div = document.createElement('div');
@@ -2559,7 +2559,7 @@
         let vcf = '';
         spamList.forEach(item => {
             const name = formatContactName(item.company).substring(0, 24);
-            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN:;${name};;;\r\nFN:${name}\r\nTEL;CELL:${item.phone}\r\nEND:VCARD\r\n`;
+            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN:${name};;;;\r\nFN:${name}\r\nTEL;CELL:${item.phone}\r\nEND:VCARD\r\n`;
         });
         downloadFile(vcf, 'spam_nokia.vcf', 'text/x-vcard;charset=utf-8');
     }
@@ -2568,7 +2568,7 @@
         let vcf = '';
         spamList.forEach(item => {
             const name = formatContactName(item.company).substring(0, 28);
-            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN;CHARSET=UTF-8:;${name};;;\r\nFN;CHARSET=UTF-8:${name}\r\nTEL;PREF;VOICE:${item.phone}\r\nEND:VCARD\r\n`;
+            vcf += `BEGIN:VCARD\r\nVERSION:2.1\r\nN;CHARSET=UTF-8:${name};;;;\r\nFN;CHARSET=UTF-8:${name}\r\nTEL;PREF;VOICE:${item.phone}\r\n`;
         });
         downloadFile(vcf, 'spam_q5_mtk.vcf', 'text/x-vcard;charset=utf-8');
     }
@@ -2579,7 +2579,7 @@
             showToast('המאגר ריק — הוסף מספרים לפני הייצוא');
             return;
     }
-    let vcf = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:;ספאם;;;\r\nFN:ספאם\r\n';
+    let vcf = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:ספאם;;;;\r\nFN:ספאם\r\n';
     spamList.forEach(item => {
         vcf += `TEL;TYPE=CELL,VOICE:${item.phone}\r\n`;
     });
@@ -2591,7 +2591,7 @@
         let vcf = '';
         spamList.forEach(item => {
             const name = formatContactName(item.company);
-            vcf += `BEGIN:VCARD\r\nVERSION:3.0\r\nN:;${name};;;\r\nFN:${name}\r\nTEL;TYPE=CELL,VOICE:${item.phone}\r\nEND:VCARD\r\n`;
+            vcf += `BEGIN:VCARD\r\nVERSION:3.0\r\nN:${name};;;;\r\nFN:${name}\r\nTEL;TYPE=CELL,VOICE:${item.phone}\r\nEND:VCARD\r\n`;
         });
         downloadFile(vcf, 'spam_smartphone.vcf', 'text/vcard;charset=utf-8');
     }
