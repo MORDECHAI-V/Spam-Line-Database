@@ -1026,7 +1026,9 @@
                 <h2>מאגר המספרים <span class="count-pill"><span id="countBadge">0</span> מספרים</span></h2>
                 <button type="button" class="btn btn-add-spam" onclick="openAddSpamModal()">➕ דווח על קו ספאם</button>
             </div>
-
+             <p style="margin: 0 0 12px 0; font-size: 0.94rem; color: var(--text-secondary);">
+    ניתן גם להוסיף מספר באמצעות שיחה לטלפון שמספרו <a href="tel:0738887209" style="color: var(--accent-soft); font-weight: 700; text-decoration: none; direction: ltr; display: inline-block;">0738887209</a>
+</p>
             <input type="text" id="searchInput" class="search-bar" placeholder="חיפוש לפי מספר טלפון או שם חברה..." onkeyup="renderTable()">
             
             <div class="table-wrapper">
@@ -1112,6 +1114,9 @@
             </form>
         </div>
     </section>
+<footer style="text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">
+        נבנה ע"י מרדכי פ. <a href="mailto:m.f.tochnot@gmail.com" style="color: var(--accent-soft); text-decoration: none; direction: ltr; display: inline-block;">m.f.tochnot@gmail.com</a>
+    </footer>
 </div>
 
 <!-- חלונית הוספת קו ספאם חדש (בודד או קובץ אנשי קשר) -->
@@ -1177,6 +1182,11 @@
             <button type="button" class="btn btn-export" onclick="exportNokia(); closeExportModal();">
                 <span class="title">📱 ייצא לנוקיה (Nokia)</span>
                 <span class="sub">קובץ VCF v2.1 תואם נוקיה 215/225/105/3310</span>
+            </button>
+
+            <button type="button" class="btn btn-export" onclick="exportFig(); closeExportModal();">
+                <span class="title">📱 ייצא לטלפון פיג (Fig)</span>
+                <span class="sub">מאחד את כל המספרים תחת איש קשר אחד בשם "ספאם"</span>
             </button>
 
             <button type="button" class="btn btn-export" onclick="exportQ5(); closeExportModal();">
@@ -2562,6 +2572,20 @@
         });
         downloadFile(vcf, 'spam_q5_mtk.vcf', 'text/x-vcard;charset=utf-8');
     }
+
+// ייצוא לטלפון פיג: כל המספרים תחת איש קשר אחד ששמו "ספאם"
+    function exportFig() {
+        if (spamList.length === 0) {
+            showToast('המאגר ריק — הוסף מספרים לפני הייצוא');
+            return;
+    }
+    let vcf = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:;ספאם;;;\r\nFN:ספאם\r\n';
+    spamList.forEach(item => {
+        vcf += `TEL;TYPE=CELL,VOICE:${item.phone}\r\n`;
+    });
+    vcf += 'END:VCARD\r\n';
+    downloadFile(vcf, 'spam_fig.vcf', 'text/vcard;charset=utf-8');
+}
 
     function exportSmartphone() {
         let vcf = '';
